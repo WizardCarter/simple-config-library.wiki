@@ -118,3 +118,6 @@ Put a comment (#blah blah blah) line into the data buffer. Returns `true` if ins
 
 Arguments:
 - `comment` - the comment to insert (after the #)
+
+### `bool put_empty_line()`
+Puts an empty line into the file. This can be used to improve readability. Returns `true` if empty line insertion was successful, and `false` if it was not.
