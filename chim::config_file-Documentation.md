@@ -2,7 +2,7 @@
 This page provides docmentation for the `chim::config_file` class of chimconf. This class is the meat of the library, so this is a lengthy page.
 
 ## Setup functions
-Functions necessary to begin writing or reading to/from a file
+Functions necessary to begin writing or reading to/from a file and cleanup afterward
 
 ### `config_file(std::string filename, int mode)`
 Initializes a new `config_file`.
@@ -14,8 +14,8 @@ Arguments:
 ### `bool open()`
 Open the file at the specified `filename` in the specified `mode`. Returns `true` if opening the file was sucessful and returns `false` if it was not.
 
-### `bool write_changes()`
-Attempts to write data `put` into the buffer to `filename`. This require the file to be in `config_file::WRITE` mode. Returns `true` if writing was successful, and `false, if it was not.
+### `void close()`
+Close the handle to the file, and clear out the data buffer. This method is called in the destructor for this class, so calling it isn't strictly necessary unless you need/want to free memory before the object goes out of scope.
 
 ## Reading Functions
 Functions that can only be used in `config_file::READ`mode.
@@ -64,3 +64,57 @@ Retrieve a string value from the data buffer. Returns the value in the buffer if
 Arguments:
 - `name` - the name of the string to retrieve
 - `def` - the value to return `name` is not in the buffer, defaults to `""` (an empty string)
+
+## Writing Functions
+Functions that can only be used in `config_file::WRITE` mode
+
+### `bool write_changes()`
+Attempts to write data `put` into the buffer to `filename`. Returns `true` if writing was successful, and `false`, if it was not.
+
+### `bool put_bool(std::string name, bool val)`
+Puts a boolean value into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
+
+Arguments:
+- `name` - the name of the value to put
+- `val` - the value to put into the buffer
+
+### `bool put_int(std::string name, int val)`
+Puts an integer value into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
+
+Arguments:
+- `name` - the name of the value to put
+- `val` - the integer to put into the buffer
+
+### `bool put_float(std::string name, float val)`
+Puts a floating point number value into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
+
+Arguments:
+- `name` - the name of the value to put
+- `val` - the float to put into the buffer
+
+### `bool put_double(std::string name, double val)`
+Puts a double number value into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
+
+Arguments:
+- `name` - the name of the value to put
+- `val` - the double to put into the buffer
+
+### `bool put_char(std::string name, char val)`
+Puts a character into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
+
+Arguments:
+- `name` - the name of the value to put
+- `val` - the char to put into the buffer
+
+### `bool put_string(std::string name, std::string val)`
+Puts a string into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
+
+Arguments:
+- `name` - the name of the value to put
+- `val` - the string to put into the buffer
+
+### `bool put_comment(std::string comment)`
+Put a comment (#blah blah blah) line into the data buffer. Returns `true` if insertion of the comment was successful, and `false` if it was not.
+
+Arguments:
+- `comment` - the comment to insert (after the #)
