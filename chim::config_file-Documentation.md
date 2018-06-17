@@ -11,6 +11,9 @@ Arguments:
 - `filename` - the name of the file to read or write to/from
 - `mode` - the mode to open the file in (either `config_file::READ` or `config_file::WRITE`)
 
+### `bool is_open()`
+Check if the file is open. Note that this function may return `false` if the file does not already exist, so checking is not necessary in `config_file::WRITE` mode. Returns `true` if the file is open, and `false` if it is not.
+
 ### `void close()`
 Close the handle to the file, and clear out the data buffer. This method is called in the destructor for this class, so calling it isn't strictly necessary unless you need/want to free memory before the object goes out of scope.
 
