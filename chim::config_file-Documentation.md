@@ -1,8 +1,8 @@
 # `chim::config_file`
-This page provides docmentation for the `chim::config_file` class of chimconf. This class is the meat of the library, so this is a lengthy page.
+This page provides documentation for the `chim::config_file` class of chimconf. This is the primary class for the library and serves as an interface to a configuration file. To avoid memory leaks, this class is currently *non-copyable*. That means that you can't compose a new config_file from an old one. It also means that you can only pass a config_file to a function as a reference.
 
 ## Setup functions
-Functions necessary to begin writing or reading to/from a file and cleanup afterward
+Functions necessary to begin writing or reading to/from a file and to clean up afterward.
 
 ### `config_file(std::string filename, int mode)`
 Initializes a new `config_file`.
