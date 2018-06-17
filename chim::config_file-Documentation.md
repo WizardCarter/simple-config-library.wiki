@@ -5,7 +5,7 @@ This page provides documentation for the `chim::config_file` class of chimconf. 
 Functions necessary to begin writing or reading to/from a file and to clean up afterward.
 
 ### `config_file(std::string filename, int mode)`
-Initializes a new `config_file`.
+Initializes and opens a new `config_file`.
 
 Arguments:
 - `filename` - the name of the file to read or write to/from
