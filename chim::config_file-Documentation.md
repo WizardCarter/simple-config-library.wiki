@@ -71,6 +71,27 @@ Functions that can only be used in `config_file::WRITE` mode
 ### `bool write_changes()`
 Attempts to write data `put` into the buffer to `filename`. Returns `true` if writing was successful, and `false`, if it was not.
 
+### `bool put(std::string name, T val)`
+Template function that puts a value into the data buffer. Accepts any value which can be converted by a `std::stringstream` into an `std::string`. Returns `true` if insertion was successful, and `false` if it was not.
+
+Arguements:
+- `name` - the name of the value to put
+- `val` - the value to put
+
+### `bool put(comment c)`
+Puts a comment (#blah blah blah) into the data buffer. The value of the `text` field of the `comment` will be inserted. Returns `true` if insertion was successful, and `false` if it was not.
+
+Arguments:
+- `c` - the comment object to insert
+
+### `bool put(empty_lines lines)`
+Insert a number of empty lines into the data buffer. Used for readability purposes. The number of lines inserted is equal to the value of the `num_lines` field in the `empty_lines` object. Returns `true` if insertion was successful and `false` if it was not.
+
+Arguments:
+- `lines` - the empty_lines object to insert
+
+Note: The following functions are DEPRECATED and subject to removal in a future update of chimconf.
+
 ### `bool put_bool(std::string name, bool val)`
 Puts a boolean value into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
 
