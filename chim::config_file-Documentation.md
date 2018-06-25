@@ -90,7 +90,7 @@ Insert a number of empty lines into the data buffer. Used for readability purpos
 Arguments:
 - `lines` - the empty_lines object to insert
 
-Note: The following functions are DEPRECATED and subject to removal in a future update of chimconf.
+### Note: The following functions are DEPRECATED and subject to removal in a future update of chimconf.
 
 ### `bool put_bool(std::string name, bool val)`
 Puts a boolean value into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
