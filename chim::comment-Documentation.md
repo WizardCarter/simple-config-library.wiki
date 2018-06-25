@@ -15,10 +15,17 @@ The internal variable for storing the comment taken in the constructor.
 ```c++
 using namespace chim;
 
+//create a new config file
 config_file file("example.config", config_file::WRITE);
+//add some comments and values
 file.put(comment("Menu Settings"));
 file.put("num_options", 5);
 file.put(comment("In Game Settings"));
 file.put("show_tutorial", false);
 file.put("field_of_view", 90);
+
+//write changes to the file
+file.write_changes();
+//and close it to save memory.
+file.close();
 ```` 
