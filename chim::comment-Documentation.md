@@ -29,3 +29,11 @@ file.write_changes();
 //and close it to save memory.
 file.close();
 ```` 
+This program produces the following output:
+```
+#Menu Settings
+num_options=5
+#In Game Settings
+show_tutorial=0
+field_of_view=90
+```
