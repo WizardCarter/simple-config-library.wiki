@@ -29,7 +29,7 @@ file.write_changes();
 //and close it to save memory.
 file.close();
 ```` 
-This program produces the following output:
+This program produces the following output in `example.config`:
 ```
 #Menu Settings
 num_options=5
