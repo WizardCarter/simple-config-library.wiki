@@ -21,14 +21,28 @@ Close the handle to the file, and clear out the data buffer. This method is call
 Functions that can only be used in `config_file::READ`mode.
 
 ### `bool load()`
-Attempts to load the data from the file into the internal buffer for access. Must be ran before using any of the get_* functions. Returns `true` if the data was loaded successfully and `false` if it was not.
+Attempts to load the data from the file into the internal buffer for access. Must be run before using any of the get_* functions. Returns `true` if the data was loaded successfully and `false` if it was not.
+
+### `T get(std::string name, T def)`
+Generic function to retrieve a value from the data buffer. You must specify the type to retrieve in the template (like this `file.get<int>("blah blah", 0)`). Returns the value under `name` from the buffer if it can be found, and `def` if it could not.
+
+Arguments:
+- `name` - the name of the value to retrieve
+- `def` - the value to return if `name` is not in the buffer
+
+### `std::vector<T> gets(std::string name, vector<T> def = {})`
+Generic function to retrieve a series of values from the data buffer. You must specify the type to retrieve in the template arguments (like this `file.gets<char>("blah blah")`). Returns a vector of the series of values if they could be found, and `def` if they could not.
+
+Arguments:
+- `name` - the name of the series of values to retrieve
+- `def` - the vector to return if `name` is not in the buffer, defaults to an empty vector
 
 ### `bool get_bool(std::string name, bool def = false)`
 Retrieve a boolean value from the data buffer. Returns the value in the buffer if it could be retrieved, and `def` if it could not.
 
 Arguments:
 - `name` - the name of the boolean to retrieve
-- `def` - the value to return `name` is not in the buffer, defaults to `false`
+- `def` - the value to return if `name` is not in the buffer, defaults to `false`
 
 ### `vector<bool> get_bools(std::string name, std::vector<bool> def = {})`
 Retrieve a series of boolean values from the data buffer. Returns a vector of values if they could be retrieved, and `def` if it could not.
