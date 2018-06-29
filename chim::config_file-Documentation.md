@@ -135,7 +135,7 @@ Arguements:
 - `val` - the value to insert into the data buffer under `name`
 
 ### `bool put(std::pair<std::string, T> val)`
-Template function to add a value to the data buffer using an `std::pair`. The first value of the pair will be the name of the value, and the second will be the value to insert. Returns `true` if insertion was successful, and `false` if it was not.
+Template function to add a value to the data buffer using an `std::pair`. The first value of the pair will be the name of the value, and the second will be the value to insert. It is useful to note that pairs can also be inserted using the stream insertion (<<) operator. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguments:
 - `val` - the `pair` to insert into the data buffer
@@ -154,13 +154,13 @@ Arguments:
 - `val` - the `pair` to insert into the data buffer
 
 ### `bool put(comment c)`
-Puts a comment (#blah blah blah) into the data buffer. The value of the `text` field of the `comment` will be inserted. Returns `true` if insertion was successful, and `false` if it was not.
+Puts a comment (#blah blah blah) into the data buffer. The value of the `text` field of the `comment` will be inserted. It is useful to note that comments can also be put into the data buffer using the stream insertion (<<) operator. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguments:
 - `c` - the comment object to insert
 
 ### `bool put(empty_lines lines)`
-Insert a number of empty lines into the data buffer. Used for readability purposes. The number of lines inserted is equal to the value of the `num_lines` field in the `empty_lines` object. Returns `true` if insertion was successful and `false` if it was not.
+Insert a number of empty lines into the data buffer. Used for readability purposes. The number of lines inserted is equal to the value of the `num_lines` field in the `empty_lines` object. It is useful to note that `empty_line`s can also be inserted into the data buffer using the stream insertion (<<) operator. Returns `true` if insertion was successful and `false` if it was not.
 
 Arguments:
 - `lines` - the empty_lines object to insert
