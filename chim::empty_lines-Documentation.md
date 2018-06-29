@@ -19,6 +19,9 @@ config_file file("example.config", config_file::WRITE);
 //add a comment up top
 file.put(comment("This is the configuration file for game settings"));
 file.put(empty_lines(3));
+//Note:
+//file << empty_lines(3);
+//would do the same thing
 file.put("difficulty", 2);
 
 //write changes
