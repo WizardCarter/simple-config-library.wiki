@@ -1,7 +1,7 @@
 # `chim::empty_lines`
 This is the documentation page for the `chim::empty_lines` class. This class serves as a simple way of inserting empty lines into a `config_file` using the generic `chim::config_file::put` function.
 
-## Members
+## Public Members
 
 ### `empty_lines(unsigned int num = 1)`
 Construct a new `empty_lines` object that represents the specified number of empty lines.
