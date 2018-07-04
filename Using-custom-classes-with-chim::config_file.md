@@ -54,5 +54,5 @@ read_file.close();
 Remember, when you call `get`, you must specify the class in the template arguments. Unlike other `get*` functions, `get`, also mandates that you specify a default value to return if the variable cannot be found in the buffer.
 
 Further reading:
-- [Overloading the << Operator](https://docs.microsoft.com/en-us/cpp/standard-library/overloading-the-output-operator-for-your-own-classes)
-- [Overloading the >> Operator](https://docs.microsoft.com/en-us/cpp/standard-library/overloading-the-input-operator-for-your-own-classes)
+- [Overloading the Stream Insertion (<<) Operator](https://docs.microsoft.com/en-us/cpp/standard-library/overloading-the-output-operator-for-your-own-classes)
+- [Overloading the Stream Extraction (>>) Operator](https://docs.microsoft.com/en-us/cpp/standard-library/overloading-the-input-operator-for-your-own-classes)
