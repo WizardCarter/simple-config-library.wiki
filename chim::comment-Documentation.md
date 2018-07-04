@@ -1,7 +1,7 @@
 # `chim::comment`
 This is the documentation page for the `chim::comment` class of chimconf. This class serves as a small way of adding comments to a file using the generic `chim::config_file::put` function or the stream insertion (<<) operator.
 
-## Members
+## Public Members
 ### `chim::comment(std::string cmnt)`
 The basic constructor for a comment. Takes a string representing the comment that will be stored in the object.
 
