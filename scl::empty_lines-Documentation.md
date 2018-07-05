@@ -1,5 +1,5 @@
-# `chim::empty_lines`
-This is the documentation page for the `chim::empty_lines` class. This class serves as a simple way of inserting empty lines into a `config_file` using the generic `chim::config_file::put` function.
+# `scl::empty_lines`
+This is the documentation page for the `scl::empty_lines` class. This class serves as a simple way of inserting empty lines into a `config_file` using the generic `scl::config_file::put` function.
 
 ## Public Members
 
@@ -12,7 +12,7 @@ The number of lines the object represents.
 ## Example
 ### Space out data in a file
 ```c++
-using namespace chim;
+using namespace scl;
 
 //make a new config file
 config_file file("example.config", config_file::WRITE);
