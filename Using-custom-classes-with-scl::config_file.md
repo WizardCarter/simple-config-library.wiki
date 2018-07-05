@@ -1,9 +1,9 @@
-# Using Custom Classes with `chim::config_file`
+# Using Custom Classes with `scl::config_file`
 ## Introduction
-While the standard data types of C++ can be useful, it is often helpful to use your own classes and OOP to make a more intuitive framework. This guide will briefly explain how to make your custom classes work with chimconf's `config_file` class like a standard data type.
+While the standard data types of C++ can be useful, it is often helpful to use your own classes and OOP to make a more intuitive framework. This guide will briefly explain how to make your custom classes work with SCL's `config_file` class like a standard data type.
 
 ## Overloading Operators
-The `config_file` class uses `std::stringstream` to convert values to and from the strings used in the internal buffer. Since `stringstream` derives from the generic `ostream` and `istream` classes, we can make custom classes work with chimconf much the same way as making a custom class work with `cin` and `cout`.
+The `config_file` class uses `std::stringstream` to convert values to and from the strings used in the internal buffer. Since `stringstream` derives from the generic `ostream` and `istream` classes, we can make custom classes work with SCL much the same way as making a custom class work with `cin` and `cout`.
 
 Example Custom Class that would work with `config_file`:
 ```c++
@@ -33,10 +33,10 @@ public:
 };
 ```
 
-The important bits in this snippet are the overloaded operators, `friend ostream& operator<<` and `friend istream& operator>>`. These allow the class to properly interact with streams, including `iostream`s and `stringstream`s. The above class could then be interacted with by chimconf like so:
+The important bits in this snippet are the overloaded operators, `friend ostream& operator<<` and `friend istream& operator>>`. These allow the class to properly interact with streams, including `iostream`s and `stringstream`s. The above class could then be interacted with by SCL like so:
 
 ```c++
-using namespace chim;
+using namespace scl;
 //write
 config_file write_file("example.config", config_file::WRITE);
 dual_counter counter;
