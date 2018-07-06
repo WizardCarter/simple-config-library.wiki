@@ -148,7 +148,7 @@ Arguements:
 - `val` - the series of values to put
 
 ### `bool put(std::pair<std::string, vector<T>> val)`
-Template function to add a series of values to the data buffer using an `std::pair`. The first value of the pair will be the name of the value, and the second will be the vector of values to insert. Returns `true` if insertion was successful, and `false` if it was not.
+Template function to add a series of values to the data buffer using an `std::pair`. The first value of the pair will be the name of the value, and the second will be the vector of values to insert. It is useful to note that pairs can also be inserted using the stream insertion (<<) operator. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguments:
 - `val` - the `pair` to insert into the data buffer
@@ -164,59 +164,3 @@ Insert a number of empty lines into the data buffer. Used for readability purpos
 
 Arguments:
 - `lines` - the empty_lines object to insert
-
-### Note: The following functions are DEPRECATED and subject to removal in a future update of SCL.
-
-### `bool put_bool(std::string name, bool val)`
-Puts a boolean value into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
-
-Arguments:
-- `name` - the name of the value to put
-- `val` - the value to put into the buffer
-
-### `bool put_int(std::string name, int val)`
-Puts an integer value into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
-
-Arguments:
-- `name` - the name of the value to put
-- `val` - the integer to put into the buffer
-
-### `bool put_float(std::string name, float val)`
-Puts a floating point number value into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
-
-Arguments:
-- `name` - the name of the value to put
-- `val` - the float to put into the buffer
-
-### `bool put_double(std::string name, double val)`
-Puts a double number value into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
-
-Arguments:
-- `name` - the name of the value to put
-- `val` - the double to put into the buffer
-
-### `bool put_char(std::string name, char val)`
-Puts a character into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
-
-Arguments:
-- `name` - the name of the value to put
-- `val` - the char to put into the buffer
-
-### `bool put_string(std::string name, std::string val)`
-Puts a string into the data buffer. Returns `true` if insertion of the value was successful, and `false` if it was not.
-
-Arguments:
-- `name` - the name of the value to put
-- `val` - the string to put into the buffer
-
-### `bool put_comment(std::string comment)`
-Put a comment (#blah blah blah) line into the data buffer. Returns `true` if insertion of the comment was successful, and `false` if it was not.
-
-Arguments:
-- `comment` - the comment to insert (after the #)
-
-### `bool put_empty_lines(int num = 1)`
-Puts `num` empty lines into the file. This can be used to improve readability of the outputted config file. Returns `true` if empty line insertion was successful, and `false` if it was not.
-
-Arguments:
-- `num` - the number of empty lines to insert (defaults to `1`)
