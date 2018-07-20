@@ -39,7 +39,7 @@ The important bits in this snippet are the overloaded operators, `friend ostream
 using namespace scl;
 //write
 config_file write_file("example.config", config_file::WRITE);
-dual_counter counter;
+dual_counter counter(3, 5);
 //do things to the counter here...
 write_file.put("my_counter", counter);
 write_file.write_changes();
@@ -47,11 +47,10 @@ write_file.close();
 //read
 config_file read_file("example.config", config_file::READ);
 read_file.load()
-dual_counter other_counter = read_file.get<dual_counter>("my_counter", dual_counter(0, 0));
+dual_counter other_counter = read_file.get<dual_counter>("my_counter");
 read_file.close();
 ```
-
-Remember, when you call `get`, you must specify the class in the template arguments. Unlike other `get*` functions, `get`, also mandates that you specify a default value to return if the variable cannot be found in the buffer.
+Please note that if your class does not have a default constructor (that is, one that takes no parameters) then you will have to specify the value of `def` when calling `get`.
 
 Further reading:
 - [Overloading the Stream Insertion (<<) Operator](https://docs.microsoft.com/en-us/cpp/standard-library/overloading-the-output-operator-for-your-own-classes)
