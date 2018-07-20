@@ -23,12 +23,12 @@ Functions that can only be used in `config_file::READ`mode.
 ### `bool load()`
 Attempts to load the data from the file into the internal buffer for access. Must be run before using any of the get_* functions. Returns `true` if the data was loaded successfully and `false` if it was not.
 
-### `T get(std::string name, T def)`
-Generic function to retrieve a value from the data buffer. You must specify the type to retrieve in the template (like this `file.get<int>("blah blah", 0)`). Returns the value under `name` from the buffer if it can be found, and `def` if it could not.
+### `T get(std::string name, T def = {})`
+Generic function to retrieve a value from the data buffer. You must specify the type to retrieve in the template (like this `file.get<int>("blah blah")`). Returns the value under `name` from the buffer if it can be found, and `def` if it could not.
 
 Arguments:
 - `name` - the name of the value to retrieve
-- `def` - the value to return if `name` is not in the buffer
+- `def` - the value to return if `name` is not in the buffer, defaults to the default initialization (`T var{};`). For most primitive types, this is some form of `0`. For classes, this is the default constructor(ex: `std::string s;` or `std::string s();`).
 
 ### `std::vector<T> gets(std::string name, vector<T> def = {})`
 Generic function to retrieve a series of values from the data buffer. You must specify the type to retrieve in the template arguments (like this `file.gets<char>("blah blah")`). Returns a vector of the series of values if they could be found, and `def` if they could not.
@@ -36,6 +36,8 @@ Generic function to retrieve a series of values from the data buffer. You must s
 Arguments:
 - `name` - the name of the series of values to retrieve
 - `def` - the vector to return if `name` is not in the buffer, defaults to an empty vector
+
+## Note: The remaining read functions are DEPRECATED and subject to removal in a future version of SCL.
 
 ### `bool get_bool(std::string name, bool def = false)`
 Retrieve a boolean value from the data buffer. Returns the value in the buffer if it could be retrieved, and `def` if it could not.
