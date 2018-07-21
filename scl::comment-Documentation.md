@@ -1,5 +1,5 @@
 # `scl::comment`
-This is the documentation page for the `scl::comment` class of SCL. This class serves as a small way of adding comments to a file using the generic `scl::config_file::put` function or the stream insertion (<<) operator.
+This is the documentation page for the `scl::comment` class of SCL. This class serves as a small way of adding comments to a file using the generic `scl::config_file::put` function.
 
 ## Public Members
 ### `scl::comment(std::string cmnt)`
