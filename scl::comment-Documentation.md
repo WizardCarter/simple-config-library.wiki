@@ -19,13 +19,8 @@ using namespace scl;
 config_file file("example.config", config_file::WRITE);
 //add some comments and values
 file.put(comment("Menu Settings"));
-//Note:
-//file << comment("Menu Settings");
-//would do the same thing
 file.put("num_options", 5);
-file.put(comment("In Game Settings"));
-//or
-//file << comment("In Game Settings");
+file.put(comment("In Game Settings"));;
 file.put("show_tutorial", false);
 file.put("field_of_view", 90);
 
