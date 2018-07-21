@@ -129,27 +129,27 @@ Functions that can only be used in `config_file::WRITE` mode
 ### `bool write_changes()`
 Attempts to write data `put` into the buffer to `filename`. Returns `true` if writing was successful, and `false`, if it was not.
 
-### `bool put(std::string name, T val)`
+### `bool put(std::string name, const T& val)`
 Template function that puts a value into the data buffer. Accepts any value which can be converted by an `std::stringstream` into an `std::string`. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguements:
 - `name` - the name of the value to put
 - `val` - the value to insert into the data buffer under `name`
 
-### `bool put(std::pair<std::string, T> val)`
+### `bool put(const std::pair<std::string, T>& val)`
 Template function to add a value to the data buffer using an `std::pair`. The first value of the pair will be the name of the value, and the second will be the value to insert. It is useful to note that pairs can also be inserted using the stream insertion (<<) operator. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguments:
 - `val` - the `pair` to insert into the data buffer
 
-### `bool put(std::string name, vector<T> val)`
+### `bool put(std::string name, const vector<T>& val)`
 Template function that puts a vector of values into the data buffer. Accepts any series of values which can be converted by an `std::stringstream` int an `std::string`. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguements:
 - `name` - the name of the value to put
 - `val` - the series of values to put
 
-### `bool put(std::pair<std::string, vector<T>> val)`
+### `bool put(const std::pair<std::string, vector<T>>& val)`
 Template function to add a series of values to the data buffer using an `std::pair`. The first value of the pair will be the name of the value, and the second will be the vector of values to insert. It is useful to note that pairs can also be inserted using the stream insertion (<<) operator. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguments:
