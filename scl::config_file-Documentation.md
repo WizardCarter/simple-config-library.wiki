@@ -130,39 +130,39 @@ Functions that can only be used in `config_file::WRITE` mode
 Attempts to write data `put` into the buffer to `filename`. Returns `true` if writing was successful, and `false`, if it was not.
 
 ### `bool put(std::string name, const T& val)`
-Template function that puts a value into the data buffer. Accepts any value which can be converted by an `std::stringstream` into an `std::string`. Returns `true` if insertion was successful, and `false` if it was not.
+Template function that puts a value into the data buffer (which will be written to the file when `write_changes` is called). If a value under `name` already exists in the buffer, it will be overwritten. Accepts any value which can be converted by an `std::stringstream` into an `std::string`. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguements:
 - `name` - the name of the value to put
 - `val` - the value to insert into the data buffer under `name`
 
 ### `bool put(const std::pair<std::string, T>& val)`
-Template function to add a value to the data buffer using an `std::pair`. The first value of the pair will be the name of the value, and the second will be the value to insert. It is useful to note that pairs can also be inserted using the stream insertion (<<) operator. Returns `true` if insertion was successful, and `false` if it was not.
+Template function to add a value to the data buffer (which is written to the file when `write_changes` is called) using an `std::pair`. The first value of the pair will be the name of the value, and the second will be the value to insert. If the name already exists in the buffer Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguments:
 - `val` - the `pair` to insert into the data buffer
 
 ### `bool put(std::string name, const vector<T>& val)`
-Template function that puts a vector of values into the data buffer. Accepts any series of values which can be converted by an `std::stringstream` int an `std::string`. Returns `true` if insertion was successful, and `false` if it was not.
+Template function that puts a vector of values into the data buffer (which is written to the file when `write_changes` is called). Accepts any series of values which can be converted by an `std::stringstream` int an `std::string`. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguements:
 - `name` - the name of the value to put
 - `val` - the series of values to put
 
 ### `bool put(const std::pair<std::string, vector<T>>& val)`
-Template function to add a series of values to the data buffer using an `std::pair`. The first value of the pair will be the name of the value, and the second will be the vector of values to insert. It is useful to note that pairs can also be inserted using the stream insertion (<<) operator. Returns `true` if insertion was successful, and `false` if it was not.
+Template function to add a series of values to the data buffer (which is written to the file when `write_changes` is called) using an `std::pair`. The first value of the pair will be the name of the value, and the second will be the vector of values to insert. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguments:
 - `val` - the `pair` to insert into the data buffer
 
 ### `bool put(comment c)`
-Puts a comment (#blah blah blah) into the data buffer. The value of the `text` field of the `comment` will be inserted. It is useful to note that comments can also be put into the data buffer using the stream insertion (<<) operator. Returns `true` if insertion was successful, and `false` if it was not.
+Puts a comment (#blah blah blah) into the data buffer (which is written to the file when `write_changes` is called). The value of the `text` field of the `comment` will be inserted. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguments:
 - `c` - the comment object to insert
 
 ### `bool put(empty_lines lines)`
-Insert a number of empty lines into the data buffer. Used for readability purposes. The number of lines inserted is equal to the value of the `num_lines` field in the `empty_lines` object. It is useful to note that `empty_line`s can also be inserted into the data buffer using the stream insertion (<<) operator. Returns `true` if insertion was successful and `false` if it was not.
+Insert a number of empty lines into the data buffer (which is written to the file when `write_changes` is called). Used for readability purposes. The number of lines inserted is equal to the value of the `num_lines` field in the `empty_lines` object. Returns `true` if insertion was successful and `false` if it was not.
 
 Arguments:
 - `lines` - the empty_lines object to insert
