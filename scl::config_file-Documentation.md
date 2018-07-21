@@ -155,13 +155,13 @@ Template function to add a series of values to the data buffer (which is written
 Arguments:
 - `val` - the `pair` to insert into the data buffer
 
-### `bool put(comment c)`
+### `bool put(const comment& c)`
 Puts a comment (#blah blah blah) into the data buffer (which is written to the file when `write_changes` is called). The value of the `text` field of the `comment` will be inserted. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguments:
 - `c` - the comment object to insert
 
-### `bool put(empty_lines lines)`
+### `bool put(const empty_lines& lines)`
 Insert a number of empty lines into the data buffer (which is written to the file when `write_changes` is called). Used for readability purposes. The number of lines inserted is equal to the value of the `num_lines` field in the `empty_lines` object. Returns `true` if insertion was successful and `false` if it was not.
 
 Arguments:
