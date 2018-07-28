@@ -4,12 +4,13 @@ This page provides documentation for the `scl::config_file` class of SCL. This i
 ## Setup functions
 Functions necessary to begin writing or reading to/from a file and to clean up afterward.
 
-### `config_file(std::string filename, int mode)`
+### `config_file(std::string filename, int mode, char separator = ' ')`
 Initializes and opens a new `config_file`.
 
 Arguments:
 - `filename` - the name of the file to read or write to/from
 - `mode` - the mode to open the file in (either `config_file::READ` or `config_file::WRITE`)
+- `separator` - the character that separates the values in `put` vectors in the file.
 
 ### `bool is_open()`
 Check if the file is open. Note that this function may return `false` if the file does not already exist, so checking is not necessary in `config_file::WRITE` mode. Returns `true` if the file is open, and `false` if it is not.
