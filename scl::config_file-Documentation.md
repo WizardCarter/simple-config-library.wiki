@@ -1,5 +1,5 @@
 # `scl::config_file`
-This page provides documentation for the `scl::config_file` class of SCL. This is the primary class for the library and serves as an interface to a configuration file. Because this class manages a system resource (a file), it has been made *non-copyable*. That means that you can't compose a new `config_file` from another one. It also means that you can only pass a `config_file` to a function as a reference. It is also currently *non-moveable*, although move/move assignment constructors are being developed.
+This page provides documentation for the `scl::config_file` class of SCL. This is the primary class for the library and serves as an interface to a configuration file. Because this class manages a system resource (a file), it has been made *non-copyable*. That means that you can't compose a new `config_file` from another one. It also means that you can only pass a `config_file` to a function as a reference. However, it is moveable.
 
 ## Setup functions
 Functions necessary to begin writing or reading to/from a file and to clean up afterward.
