@@ -4,7 +4,7 @@ This page provides documentation for the `scl::config_file` class of SCL. This i
 ## Setup functions
 Functions necessary to begin writing or reading to/from a file and to clean up afterward.
 
-### `config_file(std::string filename, int mode, char separator = ' ')`
+### `config_file(cosnt std::string filename, const int mode, const char separator = ' ')`
 Initializes and opens a new `config_file`. Will throw an `scl::could_not_open_error` if the file could not be opened.
 
 Arguments:
