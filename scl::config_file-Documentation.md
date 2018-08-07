@@ -23,7 +23,8 @@ Generic function to retrieve a value from the data buffer. You must specify the 
 
 Arguments:
 - `name` - the name of the value to retrieve
-- `def` - the value to return if `name` is not in the buffer, defaults to the default initialization (`T var ={};`). For most primitive types, this is some form of `0`. For most classes, this is the default constructor(ex: `std::string s;`).
+- `def` - the value to return if `name` is not in the buffer, defaults to the default initialization (`T var = 
+ {};`). For most primitive types, this is some form of `0`. For most classes, this is the default constructor(ex: `std::string s;`).
 
 ### `std::vector<T> gets(const std::string name, const vector<T> def = {})`
 Generic function to retrieve a series of values from the data buffer. You must specify the type to retrieve in the template arguments (like this `file.gets<char>("blah blah")`). Returns a vector of the series of values if they could be found, and `def` if they could not.
