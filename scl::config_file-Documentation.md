@@ -5,24 +5,18 @@ This page provides documentation for the `scl::config_file` class of SCL. This i
 Functions necessary to begin writing or reading to/from a file and to clean up afterward.
 
 ### `config_file(std::string filename, int mode, char separator = ' ')`
-Initializes and opens a new `config_file`.
+Initializes and opens a new `config_file`. Will throw an `scl::could_not_open_error` if the file could not be opened.
 
 Arguments:
 - `filename` - the name of the file to read or write to/from
 - `mode` - the mode to open the file in (either `config_file::READ` or `config_file::WRITE`)
 - `separator` - the character that separates the values in `put` vectors in the file.
 
-### `bool is_open()`
-Check if the file is open. Note that this function may return `false` if the file does not already exist, so checking is not necessary in `config_file::WRITE` mode. Returns `true` if the file is open, and `false` if it is not.
-
 ### `void close()`
 Close the handle to the file, and clear out the data buffer. This method is called in the destructor for this class, so calling it isn't strictly necessary unless you need/want to free memory before the object goes out of scope.
 
 ## Reading Functions
 Functions that can only be used in `config_file::READ`mode.
-
-### `bool load()`
-Attempts to load the data from the file into the internal buffer for access. Must be run before using any of the get_* functions. Returns `true` if the data was loaded successfully and `false` if it was not.
 
 ### `T get(const std::string name, const T def = {})`
 Generic function to retrieve a value from the data buffer. You must specify the type to retrieve in the template (like this `file.get<int>("blah blah")`). Please note that the default value is initialized using *braced initialization*. If you are trying to `get` a custom class with a constructor that accepts an `std::initializer_list`, this may be problematic. Therefore, it is highly recommended that you pass a value for `def` when using a custom class with SCL. Returns the value under `name` from the buffer if it can be found, and `def` if it could not.
