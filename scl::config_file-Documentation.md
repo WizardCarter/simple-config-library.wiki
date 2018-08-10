@@ -4,7 +4,7 @@ This page provides documentation for the `scl::config_file` class of SCL. This i
 ## Setup functions
 Functions necessary to begin writing or reading to/from a file and to clean up afterward.
 
-### `config_file(cosnt std::string filename, const int mode, const char separator = ' ')`
+### `config_file(cosnt std::string& filename, const int mode, const char separator = ' ')`
 Initializes and opens a new `config_file`. Will throw an `scl::could_not_open_error` if the file could not be opened.
 
 Arguments:
@@ -18,7 +18,7 @@ Close the handle to the file, and clear out the data buffer. This method is call
 ## Reading Functions
 Functions that can only be used in `config_file::READ`mode.
 
-### `T get(const std::string name, const T def = {})`
+### `T get(const std::string& name, const T& def = {})`
 Generic function to retrieve a value from the data buffer. You must specify the type to retrieve in the template (like this `file.get<int>("blah blah")`). Please note that the default value is initialized using *braced initialization*. If you are trying to `get` a custom class with a constructor that accepts an `std::initializer_list`, this may be problematic. Therefore, it is highly recommended that you pass a value for `def` when using a custom class with SCL. Returns the value under `name` from the buffer if it can be found, and `def` if it could not.
 
 Arguments:
@@ -26,7 +26,7 @@ Arguments:
 - `def` - the value to return if `name` is not in the buffer, defaults to the default initialization (`T var = 
  {};`). For most primitive types, this is some form of `0`. For most classes, this is the default constructor(ex: `std::string s;`).
 
-### `std::vector<T> gets(const std::string name, const vector<T> def = {})`
+### `std::vector<T> gets(const std::string& name, const vector<T>& def = {})`
 Generic function to retrieve a series of values from the data buffer. You must specify the type to retrieve in the template arguments (like this `file.gets<char>("blah blah")`). Returns a vector of the series of values if they could be found, and `def` if they could not.
 
 Arguments:
@@ -39,7 +39,7 @@ Functions that can only be used in `config_file::WRITE` mode
 ### `bool write_changes()`
 Attempts to write data `put` into the buffer to `filename`. Returns `true` if writing was successful, and `false`, if it was not.
 
-### `bool put(const std::string name, const T& val)`
+### `bool put(const std::string& name, const T& val)`
 Template function that puts a value into the data buffer (which will be written to the file when `write_changes` is called). If a value under `name` already exists in the buffer, it will be overwritten. Accepts any value which can be converted by an `std::stringstream` into an `std::string`. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguements:
@@ -52,7 +52,7 @@ Template function to add a value to the data buffer (which is written to the fil
 Arguments:
 - `val` - the `pair` to insert into the data buffer
 
-### `bool put(const std::string name, const vector<T>& val)`
+### `bool put(const std::string& name, const vector<T>& val)`
 Template function that puts a vector of values into the data buffer (which is written to the file when `write_changes` is called). Accepts any series of values which can be converted by an `std::stringstream` int an `std::string`. Returns `true` if insertion was successful, and `false` if it was not.
 
 Arguements:
